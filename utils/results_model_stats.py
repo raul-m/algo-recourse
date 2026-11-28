@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Model-based statistics for the Results chapter, cached to utils/stats/results_model_stats.json.
+"""Model-based statistics of the trained models, cached to utils/stats/results_model_stats.json.
 
 For each dataset, on the 8,141 / 7,500 / 8,149 test rows:
   * proximity split into its continuous and categorical parts, and the number of
@@ -145,8 +145,8 @@ def t7_paths(ds):
     g = pd.read_csv(T7_GRID / f"{ds}_grid_results.csv")
     best = {}
     for loss, key in (("proximity", "reg_a"), ("gradient", "reg_b")):
-        s = g[(g.loss == loss) & (g.validity >= b.validity - 0.002) & (g.acc >= b.acc - 0.005)]
-        best[key] = s.sort_values("proximity").iloc[0].model
+        s = g[(g.loss == loss) & (g.validity >= b.validity - 0.005) & (g.acc >= b.acc - 0.005)]
+        best[key] = s.sort_values("recourse_cost").iloc[0].model
     un = {"adult": "adult/actionability_l4_0.0", "credit": "credit/credit_base",
           "oulad": "oulad/oulad_base"}[ds]
     return {"unconstrained": T7_REFS / un / "params.pkl",
@@ -158,7 +158,9 @@ def t7_paths(ds):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--t7", action="store_true")
-    t7 = ap.parse_args().t7
+    ap.add_argument("--out", help="write here instead of utils/stats")
+    args = ap.parse_args()
+    t7 = args.t7
     import table7_check as K
     out = {}
     for ds, sp in SPEC.items():
@@ -191,7 +193,10 @@ def main():
         # CT arm C, original evaluation (categories rounded after every step), 10 settings
         Xct = np.loadtxt(CT_DATA / ds / "X_test.csv", delimiter=",")
         assert np.allclose(Xct, X, atol=1e-5), "CT export differs from CounterNet's test rows"
-        dirs = sorted(glob.glob(str(CT_RUNS / sp["ct"] / "eval_snapped*")))
+        # the ten settings of CT's original evaluation; eval_snapped_inrange* (search bounded to
+        # the observed range, a separate check) is not part of it
+        dirs = sorted(d for d in glob.glob(str(CT_RUNS / sp["ct"] / "eval_snapped*"))
+                      if "inrange" not in Path(d).name)
         assert len(dirs) == 10, dirs
         parts, rparts = [], []
         for d in dirs:
@@ -221,8 +226,9 @@ def main():
         res["immutable"] = list(sp["fixed"])
         out[ds] = res
         print(ds, json.dumps(res["recourse_split"], indent=1))
-    (OUT_T7 if t7 else OUT).write_text(json.dumps(out, indent=1))
-    print("wrote", OUT_T7 if t7 else OUT)
+    dest = Path(args.out) if args.out else (OUT_T7 if t7 else OUT)
+    dest.write_text(json.dumps(out, indent=1))
+    print("wrote", dest)
 
 
 if __name__ == "__main__":

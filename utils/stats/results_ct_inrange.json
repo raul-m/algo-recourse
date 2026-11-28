@@ -1,0 +1,92 @@
+{
+ "adult": {
+  "reported": {
+   "acc": 0.8269254391352414,
+   "validity": 0.10367276747328338,
+   "recourse_validity": 0.09032815198618308,
+   "proximity": 0.9879270403602609,
+   "recourse_cost": 1.0211432184550953,
+   "viol_any": 0.060680506080334116,
+   "below_observed_min": 0.0
+  },
+  "in_range": {
+   "acc": 0.8269254391352414,
+   "validity": 0.10367276747328338,
+   "recourse_validity": 0.09032815198618308,
+   "proximity": 0.9879270403602609,
+   "recourse_cost": 1.0211432184550953,
+   "viol_any": 0.060680506080334116,
+   "below_observed_min": 0.0
+  },
+  "change_pct": {
+   "proximity": 0.0,
+   "recourse_cost": 0.0
+  },
+  "selected": {
+   "method": "regularizer B",
+   "recourse_cost": 4.9338178634643555,
+   "lower_than_ct_pct_reported": -383.16609994519786,
+   "lower_than_ct_pct_in_range": -383.16609994519786
+  }
+ },
+ "credit": {
+  "reported": {
+   "acc": 0.8076000000000001,
+   "validity": 0.9984133333333333,
+   "recourse_validity": 0.9993720565149136,
+   "proximity": 3.9064965071287965,
+   "recourse_cost": 3.9061782004064916,
+   "viol_any": 0.01032,
+   "below_observed_min": 0.9669066666666668
+  },
+  "in_range": {
+   "acc": 0.8076000000000001,
+   "validity": 0.9984666666666666,
+   "recourse_validity": 0.9993720565149136,
+   "proximity": 3.8805576480714157,
+   "recourse_cost": 3.8853088430203755,
+   "viol_any": 0.01032,
+   "below_observed_min": 0.0
+  },
+  "change_pct": {
+   "proximity": -0.6639928900498471,
+   "recourse_cost": -0.5342653692538724
+  },
+  "selected": {
+   "method": "regularizer A",
+   "recourse_cost": 2.0243265628814697,
+   "lower_than_ct_pct_reported": 48.17628743433132,
+   "lower_than_ct_pct_in_range": 47.89792408606077
+  }
+ },
+ "oulad": {
+  "reported": {
+   "acc": 0.9231807583752609,
+   "validity": 1.0,
+   "recourse_validity": 1.0,
+   "proximity": 5.137485395845463,
+   "recourse_cost": 6.960322186436994,
+   "viol_any": 0.03247024174745368,
+   "below_observed_min": 1.0
+  },
+  "in_range": {
+   "acc": 0.9231807583752609,
+   "validity": 1.0,
+   "recourse_validity": 1.0,
+   "proximity": 4.389959347881979,
+   "recourse_cost": 6.451636830826573,
+   "viol_any": 0.03247024174745368,
+   "below_observed_min": 0.0
+  },
+  "change_pct": {
+   "proximity": -14.550426723703902,
+   "recourse_cost": -7.308359325688329
+  },
+  "selected": {
+   "method": "regularizer A",
+   "recourse_cost": 4.30433464050293,
+   "lower_than_ct_pct_reported": 38.158974179522446,
+   "lower_than_ct_pct_in_range": 33.283060510529914
+  }
+ }
+}

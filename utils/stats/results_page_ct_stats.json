@@ -14,6 +14,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.060680506080334116,
    "viol_any": 0.060680506080334116,
+   "excluded_at_start": 0.060680506080334116,
+   "excluded_stayed": 0.060680506080334116,
+   "excluded_entered": 0.0,
    "time_ms": 59782.944083213806
   },
   "B": {
@@ -30,6 +33,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.060680506080334116,
    "viol_any": 0.060680506080334116,
+   "excluded_at_start": 0.060680506080334116,
+   "excluded_stayed": 0.060680506080334116,
+   "excluded_entered": 0.0,
    "time_ms": 60731.73451423645
   },
   "C": {
@@ -46,6 +52,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.060680506080334116,
    "viol_any": 0.060680506080334116,
+   "excluded_at_start": 0.060680506080334116,
+   "excluded_stayed": 0.060680506080334116,
+   "excluded_entered": 0.0,
    "time_ms": 60973.00159931183
   }
  },
@@ -63,6 +72,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.010533333333333336,
    "viol_any": 0.010533333333333336,
+   "excluded_at_start": 0.010533333333333336,
+   "excluded_stayed": 0.010533333333333336,
+   "excluded_entered": 0.0,
    "time_ms": 54564.09502029419
   },
   "B": {
@@ -78,6 +90,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.01008,
    "viol_any": 0.01008,
+   "excluded_at_start": 0.010533333333333336,
+   "excluded_stayed": 0.01008,
+   "excluded_entered": 0.0,
    "time_ms": 54709.46502685547
   },
   "C": {
@@ -93,6 +108,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.01032,
    "viol_any": 0.01032,
+   "excluded_at_start": 0.010533333333333336,
+   "excluded_stayed": 0.01032,
+   "excluded_entered": 0.0,
    "time_ms": 54640.11263847351
   }
  },
@@ -111,6 +129,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.03251932752484967,
    "viol_any": 0.03251932752484967,
+   "excluded_at_start": 0.03251932752484967,
+   "excluded_stayed": 0.03251932752484967,
+   "excluded_entered": 0.0,
    "time_ms": 24210.33489704132
   },
   "B": {
@@ -127,6 +148,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.03249478463615167,
    "viol_any": 0.03249478463615167,
+   "excluded_at_start": 0.03251932752484967,
+   "excluded_stayed": 0.03249478463615167,
+   "excluded_entered": 0.0,
    "time_ms": 24118.07143688202
   },
   "C": {
@@ -143,6 +167,9 @@
    "viol_age_decrease": 0.0,
    "out_disallowed_any": 0.03247024174745368,
    "viol_any": 0.03247024174745368,
+   "excluded_at_start": 0.03251932752484967,
+   "excluded_stayed": 0.03247024174745368,
+   "excluded_entered": 0.0,
    "time_ms": 24247.214555740356
   }
  }

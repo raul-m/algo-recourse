@@ -1,4 +1,4 @@
-"""Results-page statistics for CT (Counterfactual Training), arms A, B and C, under CT's original
+"""Statistics for CT (Counterfactual Training), arms A, B and C, under CT's original
 evaluation, from the outputs the CT harness (ct_harness/counternet_style_eval.jl) saved for each
 of the ten search settings of that evaluation. Read-only.
 
@@ -60,14 +60,22 @@ def rule_shares(ds, X, CF, dm):
     low = (CF[:, s:e].argmax(1) < X[:, s:e].argmax(1)) if ds == "oulad" else \
         (CF[:, s:e] < X[:, s:e] - 1e-6).any(1)
     out["viol_age_decrease"] = low; br |= low
-    exc = np.zeros(len(X), bool)
-    for f, (st, en) in zip(dm.features, dm.features.feature_indices):
-        cats = [str(c) for c in np.asarray(f.transformation.transformer.categories_).ravel()] \
-            if f.is_categorical else []
-        for lab in banned.get(f.name, []):
-            exc |= CF[:, st + cats.index(str(lab))] > 0.5
+    def in_excluded(M):
+        e = np.zeros(len(M), bool)
+        for f, (st, en) in zip(dm.features, dm.features.feature_indices):
+            cats = [str(c) for c in np.asarray(f.transformation.transformer.categories_).ravel()] \
+                if f.is_categorical else []
+            for lab in banned.get(f.name, []):
+                e |= M[:, st + cats.index(str(lab))] > 0.5
+        return e
+    exc, exc0 = in_excluded(CF), in_excluded(X)
     out["out_disallowed_any"] = exc; br |= exc
     out["viol_any"] = br
+    # where the excluded-category violations come from: individuals who already start in an
+    # excluded category and stay there, or counterfactuals that enter one (decrease only forbids it)
+    out["excluded_at_start"] = exc0
+    out["excluded_stayed"] = exc & exc0
+    out["excluded_entered"] = exc & ~exc0
     return {k: float(v.mean()) for k, v in out.items()}
 
 

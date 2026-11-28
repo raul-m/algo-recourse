@@ -205,10 +205,10 @@
     "switches_per_person": 0.016933333333333335
    },
    "reg_b": {
-    "total": 2.521604537963867,
-    "continuous": 1.6258708238601685,
-    "categorical": 0.8957333564758301,
-    "switches_per_person": 0.4478666666666667
+    "total": 2.6218807697296143,
+    "continuous": 1.6653475761413574,
+    "categorical": 0.9565333127975464,
+    "switches_per_person": 0.4782666666666667
    },
    "ct_arm_c": {
     "total": 3.9064964983606485,
@@ -243,10 +243,10 @@
     "switches_per_person": 0.0022624434389140274
    },
    "reg_b": {
-    "total": 2.6650631427764893,
-    "continuous": 1.7821063995361328,
-    "categorical": 0.882956862449646,
-    "switches_per_person": 0.4414784394250513
+    "total": 2.4627251625061035,
+    "continuous": 1.6446641683578491,
+    "categorical": 0.818061113357544,
+    "switches_per_person": 0.40903054448871184
    },
    "ct_arm_c": {
     "total": 3.906178187127851,
@@ -274,7 +274,7 @@
    },
    "reg_b": {
     "SEX": 0.0,
-    "EDUCATION": 0.4478666666666667,
+    "EDUCATION": 0.4782666666666667,
     "MARRIAGE": 0.0
    }
   },
@@ -291,7 +291,7 @@
    },
    "reg_b": {
     "SEX": 0.0,
-    "EDUCATION": 0.4414784394250513,
+    "EDUCATION": 0.40903054448871184,
     "MARRIAGE": 0.0
    }
   },
@@ -322,36 +322,36 @@
     "MARRIAGE": 0.6595541834831238
    },
    "reg_b": {
-    "LIMIT_BAL": 0.21546827256679535,
-    "AGE": 0.08944287151098251,
-    "PAY_0": 0.6273654699325562,
-    "PAY_2": 0.15484599769115448,
-    "PAY_3": 0.1187710389494896,
-    "PAY_4": 0.12801924347877502,
-    "PAY_5": 0.1026928722858429,
-    "PAY_6": 0.19053329527378082,
-    "BILL_AMT1": 0.12459714710712433,
-    "BILL_AMT2": 0.24029883742332458,
-    "BILL_AMT3": 0.1205795407295227,
-    "BILL_AMT4": 0.08752139657735825,
-    "BILL_AMT5": 0.12869906425476074,
-    "BILL_AMT6": 0.03576196730136871,
-    "PAY_AMT1": 1.5327410697937012,
-    "PAY_AMT2": 1.503568172454834,
-    "PAY_AMT3": 0.9548588395118713,
-    "PAY_AMT4": 0.5427728891372681,
-    "PAY_AMT5": 0.4853459894657135,
-    "PAY_AMT6": 0.6598387360572815,
-    "SEX": 0.196494922041893,
-    "EDUCATION": 1.3310449123382568,
-    "MARRIAGE": 0.3915550708770752
+    "LIMIT_BAL": 0.10583724081516266,
+    "AGE": 0.031134188175201416,
+    "PAY_0": 0.5549660325050354,
+    "PAY_2": 0.07900187373161316,
+    "PAY_3": 0.054432787001132965,
+    "PAY_4": 0.057449568063020706,
+    "PAY_5": 0.02941623516380787,
+    "PAY_6": 0.06506028771400452,
+    "BILL_AMT1": 0.021730056032538414,
+    "BILL_AMT2": 0.038613565266132355,
+    "BILL_AMT3": 0.028186259791254997,
+    "BILL_AMT4": 0.02502560243010521,
+    "BILL_AMT5": 0.028747739270329475,
+    "BILL_AMT6": 0.043311066925525665,
+    "PAY_AMT1": 0.7808277606964111,
+    "PAY_AMT2": 0.7654260396957397,
+    "PAY_AMT3": 0.3536817133426666,
+    "PAY_AMT4": 0.35222622752189636,
+    "PAY_AMT5": 0.3270908296108246,
+    "PAY_AMT6": 0.3338012397289276,
+    "SEX": 0.018043380230665207,
+    "EDUCATION": 1.2480888366699219,
+    "MARRIAGE": 0.023857001215219498
    }
   },
   "models": {
    "unconstrained": "trained_models/table7_refs/credit/credit_base/params.pkl",
    "baseline": "trained_models/table7_grid/credit/feasibility_baseline/params.pkl",
    "reg_a": "trained_models/table7_grid/credit/cred_predprox_l4_0.1/params.pkl",
-   "reg_b": "trained_models/table7_grid/credit/cred_gradfinetune_everyk50_l4_0.1_20ep/params.pkl"
+   "reg_b": "trained_models/table7_grid/credit/cred_gradfinetune_afterk5_l4_0.5_20ep/params.pkl"
   },
   "sensitivity_sq": {
    "baseline": {
@@ -380,29 +380,29 @@
     "MARRIAGE": 0.7792856693267822
    },
    "reg_b": {
-    "LIMIT_BAL": 0.10716429352760315,
-    "AGE": 0.022626196965575218,
-    "PAY_0": 2.544322967529297,
-    "PAY_2": 0.087474524974823,
-    "PAY_3": 0.049216046929359436,
-    "PAY_4": 0.058707281947135925,
-    "PAY_5": 0.039357081055641174,
-    "PAY_6": 0.11660178750753403,
-    "BILL_AMT1": 0.05942406505346298,
-    "BILL_AMT2": 0.20434606075286865,
-    "BILL_AMT3": 0.04896949604153633,
-    "BILL_AMT4": 0.033284641802310944,
-    "BILL_AMT5": 0.04808594658970833,
-    "BILL_AMT6": 0.005770728457719088,
-    "PAY_AMT1": 5.882116794586182,
-    "PAY_AMT2": 5.316971778869629,
-    "PAY_AMT3": 2.7883336544036865,
-    "PAY_AMT4": 0.9291297793388367,
-    "PAY_AMT5": 0.7369130253791809,
-    "PAY_AMT6": 1.3110008239746094,
-    "SEX": 0.0775996744632721,
-    "EDUCATION": 1.4893033504486084,
-    "MARRIAGE": 0.21937373280525208
+    "LIMIT_BAL": 0.05364173278212547,
+    "AGE": 0.004197319969534874,
+    "PAY_0": 1.0374231338500977,
+    "PAY_2": 0.015958184376358986,
+    "PAY_3": 0.013009251095354557,
+    "PAY_4": 0.012554660439491272,
+    "PAY_5": 0.0042188833467662334,
+    "PAY_6": 0.02305523306131363,
+    "BILL_AMT1": 0.002619128907099366,
+    "BILL_AMT2": 0.011381600983440876,
+    "BILL_AMT3": 0.0037409954238682985,
+    "BILL_AMT4": 0.00447236280888319,
+    "BILL_AMT5": 0.003620479954406619,
+    "BILL_AMT6": 0.00513862818479538,
+    "PAY_AMT1": 1.6401610374450684,
+    "PAY_AMT2": 1.624299168586731,
+    "PAY_AMT3": 0.31478559970855713,
+    "PAY_AMT4": 0.3887568712234497,
+    "PAY_AMT5": 0.3772197365760803,
+    "PAY_AMT6": 0.3540211021900177,
+    "SEX": 0.0006725281127728522,
+    "EDUCATION": 1.0729244947433472,
+    "MARRIAGE": 0.000855690857861191
    }
   },
   "immutable": [
@@ -431,10 +431,10 @@
     "switches_per_person": 1.282734077800957
    },
    "reg_b": {
-    "total": 6.804718017578125,
-    "continuous": 1.6924337148666382,
-    "categorical": 5.112283706665039,
-    "switches_per_person": 2.5561418578966744
+    "total": 6.81091833114624,
+    "continuous": 1.689062476158142,
+    "categorical": 5.12185525894165,
+    "switches_per_person": 2.5609277211927846
    },
    "ct_arm_c": {
     "total": 5.1374853959021705,
@@ -469,10 +469,10 @@
     "switches_per_person": 1.3359092006761653
    },
    "reg_b": {
-    "total": 6.795419216156006,
-    "continuous": 1.6407406330108643,
-    "categorical": 5.154678821563721,
-    "switches_per_person": 2.5773394274717347
+    "total": 6.7938642501831055,
+    "continuous": 1.646798014640808,
+    "categorical": 5.147066116333008,
+    "switches_per_person": 2.5735330223422537
    },
    "ct_arm_c": {
     "total": 6.960322186802609,
@@ -509,13 +509,13 @@
     "disability": 0.0
    },
    "reg_b": {
-    "code_module": 0.6767701558473432,
+    "code_module": 0.6710025770033133,
     "gender": 0.0,
     "region": 0.0,
-    "highest_education": 0.5098785127009449,
-    "imd_band": 0.8844029942324212,
+    "highest_education": 0.5189593815192048,
+    "imd_band": 0.8856301386673211,
     "age_band": 0.0,
-    "studied_credits": 0.48509019511596513,
+    "studied_credits": 0.48533562400294517,
     "disability": 0.0
    }
   },
@@ -541,13 +541,13 @@
     "disability": 0.0
    },
    "reg_b": {
-    "code_module": 0.6716382006254511,
+    "code_module": 0.6498895163270316,
     "gender": 0.0,
     "region": 0.0,
-    "highest_education": 0.5164782294924224,
-    "imd_band": 0.8722636516718788,
+    "highest_education": 0.5197643014976676,
+    "imd_band": 0.8865700957525166,
     "age_band": 0.0,
-    "studied_credits": 0.5169593456819822,
+    "studied_credits": 0.5173091087650381,
     "disability": 0.0
    }
   },
@@ -586,44 +586,44 @@
     "disability": 0.1401309370994568
    },
    "reg_b": {
-    "num_of_prev_attempts": 0.049661099910736084,
-    "weight": 0.5252661108970642,
-    "weighted_score": 0.4579262137413025,
-    "forumng_click": 0.10422124713659286,
-    "homepage_click": 0.3941022753715515,
-    "oucontent_click": 0.5085350275039673,
-    "resource_click": 0.22757279872894287,
-    "subpage_click": 0.11715478450059891,
-    "url_click": 0.06461101025342941,
-    "dataplus_click": 0.5969720482826233,
-    "glossary_click": 0.6496780514717102,
-    "oucollaborate_click": 0.1238224059343338,
-    "quiz_click": 1.2784284353256226,
-    "ouelluminate_click": 0.10058707743883133,
-    "sharedsubpage_click": 0.09582464396953583,
-    "questionnaire_click": 0.1764608770608902,
-    "page_click": 0.401915043592453,
-    "externalquiz_click": 0.08705580979585648,
-    "ouwiki_click": 0.27125084400177,
-    "dualpane_click": 0.08355201035737991,
-    "folder_click": 0.43707019090652466,
-    "repeatactivity_click": 0.5168429613113403,
-    "htmlactivity_click": 0.1979113668203354,
-    "code_module": 0.8563792109489441,
-    "gender": 0.017603568732738495,
-    "region": 0.10784788429737091,
-    "highest_education": 0.337389200925827,
-    "imd_band": 0.568547785282135,
-    "age_band": 0.16976596415042877,
-    "studied_credits": 4.867829322814941,
-    "disability": 0.016733763739466667
+    "num_of_prev_attempts": 0.0498572513461113,
+    "weight": 0.4317561388015747,
+    "weighted_score": 0.407995343208313,
+    "forumng_click": 0.1049535945057869,
+    "homepage_click": 0.3557406961917877,
+    "oucontent_click": 0.44640135765075684,
+    "resource_click": 0.1886119395494461,
+    "subpage_click": 0.09146668761968613,
+    "url_click": 0.052283626049757004,
+    "dataplus_click": 0.5159465074539185,
+    "glossary_click": 0.5119652152061462,
+    "oucollaborate_click": 0.10541339963674545,
+    "quiz_click": 1.0702555179595947,
+    "ouelluminate_click": 0.09357481449842453,
+    "sharedsubpage_click": 0.08592218905687332,
+    "questionnaire_click": 0.11554433405399323,
+    "page_click": 0.3155970871448517,
+    "externalquiz_click": 0.08011030405759811,
+    "ouwiki_click": 0.2636129856109619,
+    "dualpane_click": 0.09139414131641388,
+    "folder_click": 0.3646604120731354,
+    "repeatactivity_click": 0.39964309334754944,
+    "htmlactivity_click": 0.15241466462612152,
+    "code_module": 0.7036612629890442,
+    "gender": 0.015215914696455002,
+    "region": 0.09249532222747803,
+    "highest_education": 0.2814667224884033,
+    "imd_band": 0.49135133624076843,
+    "age_band": 0.1395670622587204,
+    "studied_credits": 4.19229793548584,
+    "disability": 0.013558360747992992
    }
   },
   "models": {
    "unconstrained": "trained_models/table7_refs/oulad/oulad_base/params.pkl",
    "baseline": "trained_models/table7_grid/oulad/feasibility_baseline/params.pkl",
    "reg_a": "trained_models/table7_grid/oulad/oulad_predprox_after_k_1910_l4_5.0/params.pkl",
-   "reg_b": "trained_models/table7_grid/oulad/oulad_gradpen_after_k_1910_l4_1.0/params.pkl"
+   "reg_b": "trained_models/table7_grid/oulad/oulad_gradpen_l4_1.0/params.pkl"
   },
   "sensitivity_sq": {
    "baseline": {
@@ -660,37 +660,37 @@
     "disability": 0.1509009599685669
    },
    "reg_b": {
-    "num_of_prev_attempts": 0.029811538755893707,
-    "weight": 3.5299768447875977,
-    "weighted_score": 2.175463914871216,
-    "forumng_click": 0.1248268112540245,
-    "homepage_click": 2.021296262741089,
-    "oucontent_click": 4.177937030792236,
-    "resource_click": 0.7668691873550415,
-    "subpage_click": 0.1501728743314743,
-    "url_click": 0.06044165790081024,
-    "dataplus_click": 3.3632631301879883,
-    "glossary_click": 3.9077842235565186,
-    "oucollaborate_click": 0.14917099475860596,
-    "quiz_click": 24.321422576904297,
-    "ouelluminate_click": 0.12444578111171722,
-    "sharedsubpage_click": 0.10670396685600281,
-    "questionnaire_click": 0.3860425055027008,
-    "page_click": 1.555923342704773,
-    "externalquiz_click": 0.10580641776323318,
-    "ouwiki_click": 0.8439490795135498,
-    "dualpane_click": 0.07364590466022491,
-    "folder_click": 2.437035083770752,
-    "repeatactivity_click": 2.337082624435425,
-    "htmlactivity_click": 0.39303451776504517,
-    "code_module": 1.4166994094848633,
-    "gender": 0.001886351266875863,
-    "region": 0.01119033433496952,
-    "highest_education": 0.2562148869037628,
-    "imd_band": 0.34049341082572937,
-    "age_band": 0.09223795682191849,
-    "studied_credits": 5.3813276290893555,
-    "disability": 0.001700371503829956
+    "num_of_prev_attempts": 0.03316240385174751,
+    "weight": 3.078334331512451,
+    "weighted_score": 1.8841774463653564,
+    "forumng_click": 0.13654594123363495,
+    "homepage_click": 1.829699993133545,
+    "oucontent_click": 3.503805637359619,
+    "resource_click": 0.5589864253997803,
+    "subpage_click": 0.1331062912940979,
+    "url_click": 0.03874592483043671,
+    "dataplus_click": 3.0181448459625244,
+    "glossary_click": 2.775332450866699,
+    "oucollaborate_click": 0.12235058099031448,
+    "quiz_click": 21.22327995300293,
+    "ouelluminate_click": 0.1405385434627533,
+    "sharedsubpage_click": 0.09937181323766708,
+    "questionnaire_click": 0.1876324564218521,
+    "page_click": 1.1371568441390991,
+    "externalquiz_click": 0.1241099163889885,
+    "ouwiki_click": 0.9790228009223938,
+    "dualpane_click": 0.15394224226474762,
+    "folder_click": 2.1042256355285645,
+    "repeatactivity_click": 1.604038953781128,
+    "htmlactivity_click": 0.31934377551078796,
+    "code_module": 1.1721071004867554,
+    "gender": 0.0016857258742675185,
+    "region": 0.009311522357165813,
+    "highest_education": 0.19704094529151917,
+    "imd_band": 0.30765026807785034,
+    "age_band": 0.06725230067968369,
+    "studied_credits": 4.530801296234131,
+    "disability": 0.0012627840042114258
    }
   },
   "immutable": [

@@ -1,6 +1,7 @@
-"""Model-approx per-seed metrics in the results page's columns, from the saved test candidates.
+"""Model-approx per-seed metrics, the same measures as for the CounterNet models, from the saved test
+candidates.
 
-For each dataset and each of the page's four Model-approx rows (C1 and C2, native and with the
+For each dataset and each of the four Model-approx variants (C1 and C2, native and with the
 feasibility set at alpha = 1) and each generator seed (42, 43, 44): accuracy, CounterNet validity,
 recourse validity, proximity, any-validity recourse cost, recourse cost, the number of changed
 features, and the shares of counterfactuals changing an immutable feature and breaking any rule

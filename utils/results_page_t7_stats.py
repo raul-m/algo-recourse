@@ -1,11 +1,19 @@
-"""Results-page statistics for the Table 7 grid: every column of the per-dataset tables for the
+"""Statistics for the Table 7 grid: every column of the per-dataset results tables for the
 Table 7 feasibility baseline, the best and the median of each regularizer's 90 cells, and CounterNet
 without constraints. Read-only.
 
-    .venv/bin/python -I utils/results_page_t7_stats.py utils/stats/results_page_t7_stats.json      (run from the jax-relax root)
+    .venv/bin/python -I t7_page_stats.py out.json      (run from the jax-relax root)
 
 With --unconstrained, only the entry of CounterNet without constraints is computed and added to
 the existing out.json, so that the other entries, and their timings, stay as they are.
+
+Selection rule: among the cells whose validity and accuracy are each on
+par with the feasibility baseline's (at most 0.005 apart) or higher, the one with the lowest
+recourse cost.
+
+With --times-from old.json, the generation time of every entry whose model is the same as in
+old.json is taken from there, so that the recorded timings are kept and only a newly selected
+model is timed afresh.
 """
 import json, pickle, sys, time
 import numpy as np, pandas as pd
@@ -86,7 +94,7 @@ def unconstrained(ds, sp):
 
 
 def holds(df, b):
-    return df[(df.validity >= b.validity - 0.002) & (df.acc >= b.acc - 0.005)]
+    return df[(df.validity >= b.validity - 0.005) & (df.acc >= b.acc - 0.005)]
 
 
 if "--unconstrained" in sys.argv:
@@ -118,7 +126,7 @@ for ds, sp in K.SPEC.items():
     for loss, reg in (("proximity", "A"), ("gradient", "B")):
         s = g[g.loss == loss]
         h = holds(s, b)
-        best = h.sort_values("proximity").iloc[0]
+        best = h.sort_values("recourse_cost").iloc[0]
         net.params = pickle.load(open(f"{G}/{ds}/{best.model}/params.pkl", "rb"))
         res[f"{reg}_best"] = dict(best.to_dict(), time_ms=timing(net, Xj), n_hold=int(len(h)))
         num = s.select_dtypes("number")
@@ -126,4 +134,13 @@ for ds, sp in K.SPEC.items():
         res[f"{reg}_median"]["n_no_rejected"] = int(s.recourse_validity.isna().sum())
     out[ds] = res
     print(ds, {k: round(v.get("proximity", float("nan")), 3) for k, v in res.items()}, flush=True)
+if "--times-from" in sys.argv:
+    old = json.load(open(sys.argv[sys.argv.index("--times-from") + 1]))
+    for ds, res in out.items():
+        for key, entry in res.items():
+            prev = old.get(ds, {}).get(key, {})
+            if "time_ms" in entry and "time_ms" in prev and prev.get("model") == entry.get("model"):
+                entry["time_ms"] = prev["time_ms"]
+            elif "time_ms" in entry:
+                print(f"  {ds} {key}: new model {entry.get('model')}, timed afresh", flush=True)
 json.dump(out, open(sys.argv[1], "w"), indent=1, default=float)

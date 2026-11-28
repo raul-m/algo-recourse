@@ -1,12 +1,11 @@
-"""Results-page statistics for the default CounterNet configuration (the section above the
-"CounterNet Table 7 grid" section of overall_results.html): every column of the per-dataset
-tables for the feasibility baseline and the best and the median of each regularizer's 90 cells,
+"""Statistics for the CounterNet models in the default configuration of the implementation:
+every column of the per-dataset results tables for the feasibility baseline and the best and the median of each regularizer's 90 cells,
 under the same selection rule and metric definitions as results_page_t7_stats.py. Read-only.
 
     PYTHONPATH=. .venv/bin/python utils/results_page_default_stats.py      (from the jax-relax root)
 
 Writes utils/stats/results_page_default_stats.json. The CF generation time is measured again
-(time_ms_remeasured) only as a check: the page keeps the times recorded when the models were
+(time_ms_remeasured) only as a check: the reported times are those recorded when the models were
 evaluated, since timings vary between runs and machines.
 """
 import json, pickle, sys, time
@@ -64,7 +63,7 @@ def timing(net, Xj, runs=30):
 
 
 def holds(df, b):
-    return df[(df.validity >= b.validity - 0.002) & (df.acc >= b.acc - 0.005)]
+    return df[(df.validity >= b.validity - 0.005) & (df.acc >= b.acc - 0.005)]
 
 
 def main():
@@ -88,15 +87,16 @@ def main():
         for loss, reg in (("proximity", "A"), ("gradient", "B")):
             s = g[g.loss == loss]
             h = holds(s, b)
-            best = h.sort_values("proximity").iloc[0]
+            best = h.sort_values("recourse_cost").iloc[0]
             net.params = pickle.load(open(sp["out"] / best.model / "params.pkl", "rb"))
             res[f"{reg}_best"] = dict(best.to_dict(), n_hold=int(len(h)), time_ms_remeasured=timing(net, Xj))
             num = s.select_dtypes("number")
             res[f"{reg}_median"] = {c: float(num[c].median()) for c in num.columns}
         out[ds] = res
         print(ds, {k: round(v.get("proximity", float("nan")), 3) for k, v in res.items()}, flush=True)
-    OUT.write_text(json.dumps(out, indent=1, default=float))
-    print("wrote", OUT)
+    out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
+    out_path.write_text(json.dumps(out, indent=1, default=float))
+    print("wrote", out_path)
 
 
 if __name__ == "__main__":
